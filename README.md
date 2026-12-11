@@ -2,6 +2,8 @@
 
 A privacy-first Android expense tracker for personal use. PKR is the default currency. Transaction records and alert parsing stay on the device.
 
+**[Download the APK](https://github.com/Muqeet04/expense-tracker/releases/latest/download/app-debug.apk)** · [SHA-256 checksum](https://github.com/Muqeet04/expense-tracker/releases/latest/download/app-debug.apk.sha256) · [All releases](https://github.com/Muqeet04/expense-tracker/releases)
+
 ## Current features
 
 - Record income and expenses manually in PKR.

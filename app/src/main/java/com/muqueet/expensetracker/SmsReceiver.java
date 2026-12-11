@@ -1,0 +1,5 @@
+package com.muqueet.expensetracker;
+import android.content.*; import android.provider.Telephony; import android.telephony.SmsMessage;
+public class SmsReceiver extends BroadcastReceiver {
+ @Override public void onReceive(Context c,Intent i){if(!c.getSharedPreferences("settings",0).getBoolean("sms_capture",false))return;for(SmsMessage m:Telephony.Sms.Intents.getMessagesFromIntent(i)){String sender=m.getOriginatingAddress();java.util.Set<String> allow=c.getSharedPreferences("settings",0).getStringSet("senders",java.util.Collections.emptySet());if(sender==null||!allow.contains(sender))continue;String body=m.getMessageBody();if(body==null||body.length()>1200||!Parser.looksTransactionShaped(body))continue;String fallback="sms:"+sender+":"+body.replaceAll("\\s+"," ").trim().toLowerCase(java.util.Locale.ROOT);if(Store.seen(c,Store.fingerprint(body,fallback)))continue;Parser.Parsed x=Parser.parse(body);if(x!=null)Store.add(c,x,"SMS · "+sender,"",false);else Store.add(c,null,"SMS · "+sender,body,true);}}
+}

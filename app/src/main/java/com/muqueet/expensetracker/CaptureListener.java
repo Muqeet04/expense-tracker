@@ -1,0 +1,5 @@
+package com.muqueet.expensetracker;
+import android.service.notification.NotificationListenerService; import android.service.notification.StatusBarNotification; import android.os.Bundle;
+public class CaptureListener extends NotificationListenerService {
+ @Override public void onNotificationPosted(StatusBarNotification n){ if(!getSharedPreferences("settings",0).getBoolean("capture",false))return; String pkg=n.getPackageName(); if(!getSharedPreferences("settings",0).getStringSet("packages",java.util.Collections.emptySet()).contains(pkg))return; Bundle e=n.getNotification().extras;if(e==null)return;CharSequence t=e.getCharSequence("android.title"),tx=e.getCharSequence("android.text");if(tx==null)return;String body=(t==null?"":t+" ")+tx;if(body.length()>1200||!Parser.looksTransactionShaped(body))return;String key=Store.fingerprint(body,pkg+":"+n.getKey()+":"+n.getPostTime());if(Store.seen(this,key))return;Parser.Parsed x=Parser.parse(body);if(x!=null)Store.add(this,x,"Notification · "+pkg,"",false);else Store.add(this,null,"Notification · "+pkg,body,true); }
+}

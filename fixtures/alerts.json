@@ -1,0 +1,6 @@
+[
+ {"label":"synthetic wallet incoming","text":"Demo Wallet: PKR 1,250.50 credited to your wallet. Ref: DEMO-001","expected":"INCOME","minor":125050},
+ {"label":"synthetic bank card spend","text":"Demo Bank: Rs. 300.00 debited. Available balance: Rs. 9,700.00. Ref: DEMO-002","expected":"EXPENSE","minor":30000},
+ {"label":"synthetic OTP (must reject)","text":"Your verification code is 123456. OTP 123456","expected":"REJECT"},
+ {"label":"unrelated service alert (must reject)","text":"Your statement is ready to view","expected":"REJECT"}
+]

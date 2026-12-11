@@ -1,11 +1,31 @@
+# Local build output and SDK configuration
 .gradle/
+.tooling/
 local.properties
 **/build/
-*.jks
-*.keystore
+.externalNativeBuild/
+.cxx/
+
+# Android packages and local data
 *.apk
 *.aab
 *.db
 *.sqlite
+*.sqlite3
+*.sha256
+
+# Signing material and machine-local secrets
+*.jks
+*.keystore
+*.key
+*.pem
+signing.properties
+.env
+.env.*
+
+# IDE and OS files
 .idea/
+*.iml
 captures/
+.DS_Store
+Thumbs.db
